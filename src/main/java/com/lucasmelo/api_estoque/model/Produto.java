@@ -1,19 +1,27 @@
 package com.lucasmelo.api_estoque.model;
 
+import jakarta.validation.Valid;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.PositiveOrZero;
 
-@Entity 
+@Entity
 public class Produto {
 
-     @Id
+    @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank(message = "O nome é obrigatório")
     private String nome;
+
+    @NotBlank(message = "O SKU é obrigatório")
     private String sku;
+
+    @PositiveOrZero(message = "A quantidade não pode ser negativa")
     private int quantidade;
 
     public Long getId() { return id; }
@@ -27,5 +35,4 @@ public class Produto {
 
     public int getQuantidade() { return quantidade; }
     public void setQuantidade(int quantidade) { this.quantidade = quantidade; }
-    
 }

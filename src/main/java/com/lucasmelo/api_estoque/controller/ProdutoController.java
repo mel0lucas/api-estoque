@@ -17,6 +17,8 @@ import com.lucasmelo.api_estoque.model.Produto;
 import com.lucasmelo.api_estoque.repository.ProdutoRepository;
 import com.lucasmelo.api_estoque.service.ProdutoService;
 
+import jakarta.validation.Valid;
+
 @RestController
 @RequestMapping("/produtos")
 public class ProdutoController {
@@ -42,12 +44,12 @@ public class ProdutoController {
     }
 
     @PostMapping
-    public Produto cadastrar(@RequestBody Produto produto) {
+    public Produto cadastrar(@Valid @RequestBody Produto produto) {
         return repository.save(produto);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Produto> atualizar(@PathVariable Long id, @RequestBody Produto dados) {
+    public ResponseEntity<Produto> atualizar(@PathVariable Long id, @Valid @RequestBody Produto dados) {
         return repository.findById(id)
                 .map(produto -> {
                     produto.setNome(dados.getNome());
