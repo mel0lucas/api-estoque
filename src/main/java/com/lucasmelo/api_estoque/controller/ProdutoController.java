@@ -10,19 +10,23 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.lucasmelo.api_estoque.model.Produto;
 import com.lucasmelo.api_estoque.repository.ProdutoRepository;
+import com.lucasmelo.api_estoque.service.ProdutoService;
 
 @RestController
 @RequestMapping("/produtos")
 public class ProdutoController {
 
     private final ProdutoRepository repository;
+    private final ProdutoService service;
 
-    public ProdutoController(ProdutoRepository repository) {
+    public ProdutoController(ProdutoRepository repository, ProdutoService service) {
         this.repository = repository;
+        this.service = service;
     }
 
     @GetMapping
@@ -61,5 +65,15 @@ public class ProdutoController {
         }
         repository.deleteById(id);
         return ResponseEntity.noContent().build();
+    }
+
+    @PostMapping("/{id}/entrada")
+    public Produto entrada(@PathVariable Long id, @RequestParam int quantidade) {
+        return service.darEntrada(id, quantidade);
+    }
+
+    @PostMapping("/{id}/saida")
+    public Produto saida(@PathVariable Long id, @RequestParam int quantidade) {
+        return service.darSaida(id, quantidade);
     }
 }
