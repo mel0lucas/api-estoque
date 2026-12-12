@@ -1,6 +1,6 @@
 package com.lucasmelo.api_estoque.model;
 
-import jakarta.validation.Valid;
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -19,6 +19,8 @@ public class Produto {
     private String nome;
 
     @NotBlank(message = "O SKU é obrigatório")
+   
+    @Column(unique = true)
     private String sku;
 
     @PositiveOrZero(message = "A quantidade não pode ser negativa")

@@ -43,21 +43,14 @@ public class ProdutoController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    @PostMapping
+       @PostMapping
     public Produto cadastrar(@Valid @RequestBody Produto produto) {
-        return repository.save(produto);
+        return service.cadastrar(produto);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Produto> atualizar(@PathVariable Long id, @Valid @RequestBody Produto dados) {
-        return repository.findById(id)
-                .map(produto -> {
-                    produto.setNome(dados.getNome());
-                    produto.setSku(dados.getSku());
-                    produto.setQuantidade(dados.getQuantidade());
-                    return ResponseEntity.ok(repository.save(produto));
-                })
-                .orElse(ResponseEntity.notFound().build());
+    public Produto atualizar(@PathVariable Long id, @Valid @RequestBody Produto dados) {
+        return service.atualizar(id, dados);
     }
 
     @DeleteMapping("/{id}")

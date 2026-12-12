@@ -16,6 +16,24 @@ public class ProdutoService {
         this.repository = repository;
     }
 
+        public Produto cadastrar(Produto produto) {
+        if (repository.existsBySku(produto.getSku())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Já existe um produto com este SKU");
+        }
+        return repository.save(produto);
+    }
+
+    public Produto atualizar(Long id, Produto dados) {
+        Produto produto = buscarOuFalhar(id);
+        if (repository.existsBySkuAndIdNot(dados.getSku(), id)) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Já existe um produto com este SKU");
+        }
+        produto.setNome(dados.getNome());
+        produto.setSku(dados.getSku());
+        produto.setQuantidade(dados.getQuantidade());
+        return repository.save(produto);
+    }
+
     public Produto darEntrada(Long id, int quantidade) {
         validarQuantidade(quantidade);
         Produto produto = buscarOuFalhar(id);
